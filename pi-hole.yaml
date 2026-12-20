@@ -10,7 +10,6 @@
   # - { role: deploy_wireguard }
   
   # - { role: setup_internal_dns, become: true }
-  # only been run on pi-hole-1 so far
   - { role: setup_unattended_upgrades, become: true }
   # - { role: setup_chrony_client , become: true}
   # - { role: setup_apt_sources, become: true }

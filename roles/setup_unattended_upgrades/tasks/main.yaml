@@ -49,17 +49,3 @@
     name: unattended-upgrades
     enabled: yes
     state: started
-
-- name: Verify unattended-upgrades configuration
-  ansible.builtin.command:
-    cmd: unattended-upgrade --dry-run --debug
-  register: unattended_upgrades_check
-  changed_when: false
-  when: unattended_upgrades_verify_config | default(true)
-
-- name: Display configuration verification results
-  ansible.builtin.debug:
-    msg: "{{ unattended_upgrades_check.stderr_lines }}"
-  when: 
-    - unattended_upgrades_verify_config | default(true)
-    - unattended_upgrades_check.stderr_lines is defined

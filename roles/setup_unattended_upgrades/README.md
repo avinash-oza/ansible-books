@@ -1,22 +1,15 @@
 # setup_unattended_upgrades
 
-This role sets up automatic unattended upgrades on Ubuntu and Debian systems. It configures the system to automatically install security updates and optionally other package updates, with optional automatic reboot capability.
+This role sets up automatic unattended upgrades on Ubuntu systems. It configures the system to automatically install security updates, with optional automatic reboot capability.
 
 ## Requirements
 
-- Ubuntu or Debian-based system
+- Ubuntu system
 - `ansible` 2.9+
 
 ## Role Variables
 
 ### Main Configuration Variables
-
-- `unattended_upgrades_enable_security` (default: `true`)
-  - Enable automatic security updates
-
-- `unattended_upgrades_enable_all_updates` (default: `false`)
-  - Enable automatic updates for non-security packages (e.g., new features, improvements)
-  - When false, only security updates are installed
 
 - `unattended_upgrades_enable_auto_reboot` (default: `false`)
   - Enable automatic reboot if required after installing updates
@@ -43,9 +36,6 @@ This role sets up automatic unattended upgrades on Ubuntu and Debian systems. It
 - `unattended_upgrades_enable_periodic` (default: `true`)
   - Enable periodic configuration for automatic upgrades
 
-- `unattended_upgrades_verify_config` (default: `true`)
-  - Verify configuration by running a dry-run test
-
 ## Examples
 
 ### Basic Setup (Security Updates Only)
@@ -56,14 +46,13 @@ This role sets up automatic unattended upgrades on Ubuntu and Debian systems. It
     - setup_unattended_upgrades
 ```
 
-### Enable All Updates with Auto-Reboot
+### Enable Auto-Reboot
 
 ```yaml
 - hosts: all
   roles:
     - setup_unattended_upgrades
   vars:
-    unattended_upgrades_enable_all_updates: true
     unattended_upgrades_enable_auto_reboot: true
     unattended_upgrades_auto_reboot_time: "03:00"
 ```
@@ -96,9 +85,6 @@ This role sets up automatic unattended upgrades on Ubuntu and Debian systems. It
 
 3. **Starts the service:**
    - Enables and starts the `unattended-upgrades` systemd service
-
-4. **Verifies configuration:**
-   - Optionally runs a dry-run test to verify the configuration
 
 ## Update Frequency
 

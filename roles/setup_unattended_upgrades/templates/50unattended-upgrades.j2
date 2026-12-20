@@ -18,21 +18,11 @@ Unattended-Upgrade::MailReport "{{ unattended_upgrades_mail_report }}";
 {% endif %}
 
 // Only install security updates and important fixes
-{% if unattended_upgrades_enable_security %}
-Unattended-Upgrade::Origins-Pattern {
-{% if ansible_distribution == "Debian" %}
-    "origin=Debian,archive=*-security";
-{% if unattended_upgrades_enable_all_updates %}
-    "origin=Debian,archive=*-updates";
-{% endif %}
-{% else %}
-    "origin=*Ubuntu*,archive=*-security";
-{% if unattended_upgrades_enable_all_updates %}
-    "origin=*Ubuntu*,archive=*-updates";
-{% endif %}
-{% endif %}
+Unattended-Upgrade::Allowed-Origins {
+    "${distro_id}:${distro_codename}";
+    "${distro_id}:${distro_codename}-updates";
+    "${distro_id}:${distro_codename}-security";
 };
-{% endif %}
 
 // Allow auto-reboot even if users are logged in
 Unattended-Upgrade::Automatic-Reboot-WithUsers "{{ 'true' if unattended_upgrades_auto_reboot_with_users else 'false' }}";
