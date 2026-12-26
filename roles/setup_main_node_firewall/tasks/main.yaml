@@ -1,0 +1,38 @@
+- name: Reset firewall
+  community.general.ufw:
+    state: "reset"
+
+- name: Enable firewall
+  community.general.ufw:
+    state: "enabled"
+
+- name: Default deny incoming
+  community.general.ufw:
+    default: "deny"
+    direction: "incoming"
+
+- name: Default allow outgoing
+  community.general.ufw:
+    default: "allow"
+    direction: "outgoing"
+
+- name: Allow SSH from LAN
+  community.general.ufw:
+    rule: allow
+    from_ip: "{{ item }}"
+    to_port: "22"
+    proto: tcp
+  loop: "{{ vault_local_ip_ranges }}"
+
+- name: Allow application ports
+  community.general.ufw:
+    rule: allow
+    to_port: "{{ item }}"
+  loop: "{{ application_ports }}"
+
+- name: Allow UDP ports
+  community.general.ufw:
+    rule: allow
+    to_port: "{{ item }}"
+    proto: udp
+  loop: "{{ udp_ports }}"

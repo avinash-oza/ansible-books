@@ -6,8 +6,9 @@
 
   roles:
 #     - { role: base_setup, become: true }
-    - { role: setup_internal_dns, become: true }
-    - { role: setup_chrony_client , become: true}
+    # - { role: setup_internal_dns, become: true }
+    # - { role: setup_chrony_client , become: true}
+    - { role: setup_main_node_firewall, become: true }
 #     - { role: add_and_setup_user, become: true }
     # needs tags=all,main-node to add proper monitoring
 #   - { role: setup_nagios_monitoring, become: true }
