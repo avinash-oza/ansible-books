@@ -2,6 +2,11 @@
 - name: create proxy network
   community.docker.docker_network:
     name: proxy_network
+    internal: true
+
+- name: create proxy_external_network
+  community.docker.docker_network:
+    name: proxy_external_network
 
 - name: create db network
   community.docker.docker_network:
@@ -10,3 +15,4 @@
 - name: create cache network
   community.docker.docker_network:
     name: cache_network
+    internal: true
