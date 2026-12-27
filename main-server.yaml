@@ -20,6 +20,7 @@
   roles:
 #   - { role: setup_main_server }
 #   - { role: add_and_setup_user }
+    - { role: setup_unattended_upgrades, become: true }
 #   - { role: base_setup }
     # - { role: install_and_configure_ssmtp, tags: ['ssmtp'] }
     # - { role: setup_health_check }
