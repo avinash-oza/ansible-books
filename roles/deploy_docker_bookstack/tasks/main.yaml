@@ -1,4 +1,13 @@
 # noqa: command-instead-of-shell no-changed-when var-naming[no-role-prefix]
+
+- name: make assets/root directory
+  ansible.builtin.file:
+    path: "{{ docker_data_path }}/bookstack"
+    recurse: true
+    state: directory
+    owner: "911"
+    group: "911"
+
 - name: deploy bookstack container
   become: true
   community.docker.docker_container:
@@ -16,6 +25,8 @@
     volumes:
       - "{{ docker_data_path }}/bookstack:/config"
     env:
+      PUID: "911"
+      PGID: "911"
       APP_KEY: "{{ vault_bookstack_app_key }}"
       APP_URL: "{{ vault_local_domain_name_scheme }}://bookstack.{{ vault_internal_domain_name }}"
       DB_HOST: some-mariadb-container
