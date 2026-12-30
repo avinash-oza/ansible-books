@@ -17,6 +17,8 @@
     restart_policy: always
     networks:
       - name: proxy_network
+      # required to download external packages
+      - name: proxy_external_network
     labels:
       # https redirection explicitly disabled here
       caddy: "http://nexus.{{ vault_internal_domain_name }}"
