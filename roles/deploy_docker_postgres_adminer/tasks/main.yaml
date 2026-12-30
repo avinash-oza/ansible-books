@@ -4,9 +4,7 @@
 - name: deploy postgres container
   community.docker.docker_container:
     name: some-postgres-container
-#   image: "postgres:16"
-#   image: "tensorchord/pgvecto-rs:pg16-v0.2.0"
-    image: "ghcr.io/immich-app/postgres:16-vectorchord1.1.1-pgvector0.8.7"
+    image: "ghcr.io/immich-app/postgres:19-vectorchord1.5.0"
     state: started
     restart_policy: always
     volumes:

@@ -18,6 +18,8 @@
       - "{{ docker_immich_data_path }}/photos:/photos"
       - "{{ docker_immich_data_path }}/ml:/config/machine-learning"
       - "{{ docker_immich_data_path }}/imports:/import"
+      # TODO: move this to faster storage as needed
+      - "{{ docker_immich_data_path }}/imports:/cache"
     networks:
       - name: cache_network
       - name: db_network
